@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "user_A",
+      "label": "User A — Stable Pattern",
+      "posts": [
+        { "day": 1,  "text": "Had a great day with friends today! Feeling really grateful for the people around me." },
+        { "day": 3,  "text": "Work was a bit tough but pushed through it. Looking forward to the weekend." },
+        { "day": 6,  "text": "Tried a new recipe and it turned out amazing. Small wins matter!" },
+        { "day": 9,  "text": "Feeling a little tired lately but overall doing okay. Taking things one day at a time." },
+        { "day": 12, "text": "Had a meaningful conversation with an old friend. Really lifted my spirits." },
+        { "day": 15, "text": "Busy week but staying positive. Grateful for the support of people I trust." },
+        { "day": 18, "text": "Things are going well. Excited about some new opportunities coming up." },
+        { "day": 21, "text": "Sometimes it gets hard, but I know how to ask for help when I need it." },
+        { "day": 24, "text": "Had a relaxing Sunday. Charged up for the week ahead. Life is good." },
+        { "day": 27, "text": "Celebrated a small milestone today. Progress feels good no matter how slow." }
+      ]
+    },
+    {
+      "id": "user_B",
+      "label": "User B — Escalating Pattern",
+      "posts": [
+        { "day": 1,  "text": "Normal day. Nothing special. Just getting through it." },
+        { "day": 3,  "text": "Feeling a bit off today. People at work are kind of annoying me." },
+        { "day": 6,  "text": "Why does everyone think they know better? So tired of being talked over." },
+        { "day": 9,  "text": "Nobody really understands what I'm going through. Keeping to myself more." },
+        { "day": 12, "text": "Stopped going to the group hangouts. Don't feel like pretending to be happy." },
+        { "day": 15, "text": "People are fake and I hate it. Nobody cares unless it benefits them." },
+        { "day": 18, "text": "Furious today. Can't believe how stupid and selfish everyone around me is." },
+        { "day": 21, "text": "I don't need anyone. The world is rotten and I'm done trying to fit in." },
+        { "day": 24, "text": "Everything makes me angry. I don't see the point in most things anymore." },
+        { "day": 27, "text": "I hate everyone. Nobody deserves my time. I'm completely done with people." }
+      ]
+    }
+  ]
+}

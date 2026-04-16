@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BehaviorLens — Drift Detection System</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">BehaviorLens</span>
+        <span class="brand-tag">DRIFT DETECTION SYSTEM</span>
+      </div>
+      <div class="header-badge">
+        <span class="dot pulse"></span>
+        <span>DEMO MODE — SYNTHETIC DATA ONLY</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main Layout ────────────────────────────────────── -->
+  <main class="layout">
+
+    <!-- LEFT PANEL -->
+    <aside class="panel panel-left">
+
+      <!-- User Selector -->
+      <section class="card" id="user-selector">
+        <h2 class="card-title"><span class="title-icon">01</span> Select Subject</h2>
+        <p class="card-desc">Choose an anonymized behavioral profile to analyze.</p>
+        <div id="user-buttons" class="user-btn-group">
+          <div class="skeleton-btn"></div>
+          <div class="skeleton-btn"></div>
+        </div>
+        <div class="disclaimer">
+          ⚠ No real individuals. Synthetic data only.
+        </div>
+      </section>
+
+      <!-- Post Timeline -->
+      <section class="card" id="post-timeline-card">
+        <h2 class="card-title"><span class="title-icon">02</span> Post Timeline</h2>
+        <p class="card-desc">Text sequence analyzed for behavioral signals.</p>
+        <div id="post-list" class="post-list">
+          <div class="empty-state">Select a subject to view their post history.</div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <section class="panel panel-right">
+
+      <!-- Risk Graph -->
+      <div class="card" id="chart-card">
+        <div class="card-header-row">
+          <h2 class="card-title"><span class="title-icon">03</span> Risk Score Timeline</h2>
+          <div id="overall-badge" class="risk-badge hidden">—</div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="riskChart"></canvas>
+          <div id="chart-empty" class="chart-empty">
+            <span class="chart-empty-icon">◈</span>
+            <span>Run analysis to see risk trajectory</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis Output -->
+      <div class="card" id="analysis-card">
+        <h2 class="card-title"><span class="title-icon">04</span> Behavioral Analysis</h2>
+
+        <div id="analysis-empty" class="empty-state">
+          Select a subject and click <strong>Analyze</strong> to see results.
+        </div>
+
+        <div id="analysis-output" class="hidden">
+
+          <!-- Escalation Alert -->
+          <div id="escalation-alert" class="alert-box hidden">
+            <span class="alert-icon">▲</span>
+            <div>
+              <strong>Escalation Detected</strong>
+              <span id="escalation-desc"></span>
+            </div>
+          </div>
+
+          <!-- Signal Tags -->
+          <div class="section-block">
+            <div class="block-label">BEHAVIORAL SIGNALS</div>
+            <div id="signal-tags" class="tag-row"></div>
+          </div>
+
+          <!-- Explanation -->
+          <div class="section-block">
+            <div class="block-label">WHAT CHANGED</div>
+            <p id="explanation-text" class="explanation-text"></p>
+          </div>
+
+          <!-- Intervention -->
+          <div class="section-block" id="intervention-block">
+            <div class="block-label">SUGGESTED INTERVENTION</div>
+            <div id="intervention-box" class="intervention-box">
+              <div id="intervention-level" class="intervention-level"></div>
+              <ul id="intervention-actions" class="intervention-list"></ul>
+            </div>
+          </div>
+
+          <!-- Assistive Notice -->
+          <div class="assistive-notice">
+            ℹ This system is assistive only. All decisions require human review. No action is taken automatically.
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Analyze Button -->
+      <div class="action-row">
+        <button id="analyze-btn" class="btn-analyze" disabled>
+          <span id="btn-label">Select a subject first</span>
+          <span id="btn-spinner" class="spinner hidden"></span>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
